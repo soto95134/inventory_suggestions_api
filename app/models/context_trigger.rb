@@ -1,0 +1,2 @@
+class ContextTrigger < ApplicationRecord
+end

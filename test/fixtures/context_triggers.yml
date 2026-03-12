@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  trigger_type: MyString
+  metadata: 
+  impact_factor: 1.5
+
+two:
+  trigger_type: MyString
+  metadata: 
+  impact_factor: 1.5
