@@ -1,27 +1,33 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# db/seeds.rb
 
-# Creamos categorías para probar diferentes contextos
-cat_bebidas = Category.create!(name: "Bebidas Frías", description: "Refrescos y aguas")
-cat_invierno = Category.create!(name: "Ropa de Invierno", description: "Parkas y guantes")
+# 1. Crear Categorías
+cat_bebidas = Category.find_or_create_by!(name: "Bebidas")
+cat_snacks  = Category.find_or_create_by!(name: "Snacks")
 
-# Creamos productos vinculados
-Product.create!(name: "Agua Mineral 500ml", stock: 10, min_stock: 20, category: cat_bebidas)
-Product.create!(name: "Parka Impermeable", stock: 5, min_stock: 10, category: cat_invierno)
+# 2. Crear Productos (asegurando stock bajo para que salgan en la API)
+Product.find_or_create_by!(name: "Agua Mineral 500cc") do |p|
+  p.category = cat_bebidas
+  p.stock = 5
+  p.min_stock = 10
+  p.price = 1000
+end
 
-# Creamos un Trigger de ejemplo (Regla de negocio)
-# "Si la temperatura sube de 30 grados, las bebidas frías son críticas"
-ContextTrigger.create!(
-  trigger_type: "weather",
-  metadata: { condition: "hot", temp_threshold: 30 },
-  impact_factor: 1.5 # Aumenta la prioridad de reposición un 50%
-)
+Product.find_or_create_by!(name: "Papas Fritas Familiares") do |p|
+  p.category = cat_snacks
+  p.stock = 2
+  p.min_stock = 5
+  p.price = 2500
+end
 
-puts "¡Datos de prueba cargados con éxito!"
+# 3. Crear Triggers
+ContextTrigger.find_or_create_by!(trigger_type: 'weather') do |t|
+  t.impact_factor = 1.5
+  t.metadata = { temp_threshold: "20", category_id: cat_bebidas.id }
+end
+
+ContextTrigger.find_or_create_by!(trigger_type: 'date') do |t|
+  t.impact_factor = 2.0
+  t.metadata = { day_type: "weekday", category_id: cat_snacks.id }
+end
+
+puts "¡Base de datos poblada con éxito! 🚀"

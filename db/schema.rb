@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_12_205352) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_12_215857) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -34,6 +34,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_12_205352) do
     t.datetime "created_at", null: false
     t.integer "min_stock"
     t.string "name"
+    t.decimal "price"
     t.integer "stock"
     t.datetime "updated_at", null: false
     t.index ["category_id"], name: "index_products_on_category_id"
